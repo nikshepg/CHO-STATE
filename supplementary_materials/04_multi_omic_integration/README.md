@@ -9,13 +9,17 @@ alternative splicing. 203 genes are altered at all three regulatory layers
 | File | Description |
 | --- | --- |
 | `integration_summary_statistics.csv` | Top-line counts across all three regulatory layers and their pairwise overlaps |
-| `gene_counts_by_layer_combination.csv` | Number of genes by which subset of {Variant, DEG, DAS} they hit — corresponds to Figure 5 |
+| `gene_counts_by_layer_combination.csv` | Number of genes by which subset of {Variant, DEG, DAS} they hit |
 | `multi_omic_gene_table.csv` | All 4,072 genes hit in >= 2 omic layers (per-gene flags) |
 | `triple_hit_genes_203_scored.csv` | All 203 triple-hit genes with priority scores |
 | `top_13_priority_genes.csv` | Subset of triple-hits with priority score >= 9 (the 13 priority candidates) |
 | `functional_categorization_203_triple_hits.csv` | Manual curation of the 203 into functional categories |
 | `fisher_test_cds_variant_in_DEG.csv` | Fisher's exact test result for CDS-variant enrichment in DEG genes (OR = 0.530, p = 6.6e-62) |
-| `integration_results_complete.xlsx` | Single workbook containing all of the above as separate sheets, with a README sheet |
+| `pathway_enrichment_203_triple_hits.csv` | g:Profiler enrichment for the 203 triple-hit genes |
+| `pathway_enrichment_13_priority_genes.csv` | g:Profiler enrichment for the 13 priority genes |
+| `h3k9_silencing_gene_set.csv` | Curated H3K9 silencing gene set used for the focused test |
+| `h3k9_silencing_hypergeom.csv` | Focused hypergeometric test for H3K9 silencing overlap |
+| `pathway_enrichment_summary.md` | Markdown summary of pathway enrichment outputs |
 
 ## Column definitions — `triple_hit_genes_203_scored.csv`
 

@@ -1,0 +1,3 @@
+source,term_id,term_name,p_adjusted_gSCS,pathway_size,query_size,overlap,background_size,precision,recall,genes_in_overlap,log10_p
+REAC,REAC:R-MMU-199991,Membrane Trafficking,0.009055443977386524,515,5,4,8514,0.8,0.007766990291262136,"Dennd1a,March8,Sptan1,Zdhhc1",2.043090251898549
+REAC,REAC:R-MMU-5653656,Vesicle-mediated transport,0.016138702976958158,596,5,4,8514,0.8,0.006711409395973154,"Dennd1a,March8,Sptan1,Zdhhc1",1.792131371261061

@@ -1,0 +1,3 @@
+query,pathway,universe_N,pathway_K,query_size_n,overlap_k,p_value,overlap_genes
+13 priority genes,H3K9 silencing,10744,11,13,3,2.2708969128214376e-07,"Srcap,Tnrc18,Znf644"
+203 triple-hit genes,H3K9 silencing,10744,11,203,4,3.679946142067839e-05,"Ep400,Srcap,Tnrc18,Znf644"

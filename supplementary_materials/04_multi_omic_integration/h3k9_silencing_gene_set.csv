@@ -1,0 +1,23 @@
+Gene,Role
+Ehmt1,H3K9 methyltransferase
+Ehmt2,H3K9 methyltransferase
+Setdb1,H3K9 methyltransferase
+Setdb2,H3K9 methyltransferase
+Suv39h1,H3K9 methyltransferase
+Suv39h2,H3K9 methyltransferase
+Trim28,KRAB-ZFP co-repressor scaffold
+Kap1,KRAB-ZFP co-repressor scaffold
+Cbx1,H3K9me reader
+Cbx3,H3K9me reader
+Cbx5,H3K9me reader
+Mpp8,H3K9me reader
+Tnrc18,H3K9me3 reader
+Znf644,H3K9 targeting factor
+Wiz,H3K9 targeting factor
+Atf7ip,H3K9 targeting factor
+Srcap,H2A.Z chromatin remodeler
+Ep400,H2A.Z chromatin remodeler
+Kdm4a,H3K9 demethylase
+Kdm4b,H3K9 demethylase
+Kdm4c,H3K9 demethylase
+Kdm4d,H3K9 demethylase

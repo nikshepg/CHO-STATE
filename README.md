@@ -1,68 +1,70 @@
 # CHO-STATE
 
-**Cross-axis regulatory consensus analysis of CHO cell lines versus
-Chinese hamster ovary tissue.**
+Cross-axis regulatory consensus analysis of CHO cell lines versus Chinese
+hamster ovary tissue.
 
-This repository contains the source code (notebooks and scripts) for a
-multi-omic integration analysis comparing four CHO cell lineages — CHO-S,
-CHO-K1/S, CHO-K1/DXB11, and DG44 — against wild-type Chinese hamster ovary
-tissue. The analysis integrates three regulatory layers:
+This repository contains the cleaned thesis manuscript, source notebooks,
+figure-generation scripts, and compact supplementary tables for a multi-omic
+analysis comparing four CHO lineages (CHO-S, CHO-K1/S, CHO-K1/DXB11, DG44)
+against wild-type Chinese hamster ovary tissue.
 
-1. **Genomic variants** — CHO-K1 assembly vs CriGri-PICR reference
-   (assembly-to-assembly alignment, paftools.js variant calling)
-2. **Differential gene expression** — limma-based DEG analysis (Gained /
-   Lost / Reduced classification)
-3. **Differential alternative splicing** — rMATS-style exon-skipping
-   analysis (FDR ≤ 0.05, |ΔPSI| ≥ 0.1)
+## Repository Layout
 
-A cross-axis consensus filter intersects all three layers to produce a
-short list of high-confidence genes whose regulatory state has diverged
-between CHO cell lines and tissue at multiple independent levels.
+| Path | Contents |
+| --- | --- |
+| `thesis/` | LaTeX thesis source, bibliography, IITM logo, manuscript figures, and compiled PDF |
+| `notebooks/` | Source notebooks for variant calling and multi-omic integration |
+| `scripts/` | Reproducible scripts for pathway enrichment and canonical figure generation |
+| `supplementary_materials/` | Cleaned CSV tables, pathway enrichment outputs, and final figure files |
+| `design.md` | Figure design system and plotting conventions |
 
-## Headline numbers
+Large raw/intermediate files (FASTA/GTF/GFF, PAF, VCF, XLSX workbooks, SRA
+downloads, and exploratory figures) are intentionally not stored in this git
+repo. They belong in the separate data archive accompanying the thesis.
+
+## Headline Results
 
 | Metric | Value |
-| --- | --- |
+| --- | ---: |
 | Total filtered genomic variants | 2,102,522 |
-| Variants in CDS regions | 11,128 (0.53%) |
-| Differentially expressed genes (any lineage) | 7,526 |
-| Differentially spliced genes (any lineage) | 885 |
-| Triple-hit genes (Variant + DEG + DAS) | 203 |
-| Top-priority candidates (score ≥ 9) | 13 |
+| Variants in CDS regions | 11,128 |
+| Genes with CDS variants | 3,731 |
+| Differentially expressed genes | 7,526 |
+| Exon-skipping DAS genes | 885 |
+| Triple-hit genes (variant + DEG + DAS) | 203 |
+| Priority candidates (score >= 9) | 13 |
 
-## Repository contents
+## Reproducing Figures
 
-| File | Purpose |
-| --- | --- |
-| `CHO_K1_variant_calling.ipynb` | Variant calling pipeline: minimap2 alignment, paftools.js variant calling, filtering, annotation |
-| `CHO_vs_Tissue_Integration.ipynb` | Three-way integration: harmonises DEG / DAS / variant tables, computes overlaps, produces triple-hit set and priority scores |
-| `generate_report.py` | Builds the HTML analysis report |
-| `generate_pdf_report.py` | Renders the HTML report to PDF |
-| `build_supplementary.py` | Consolidates and cleans all outputs into a `supplementary_materials/` archive |
+Create an environment with the packages in `requirements.txt`, then run:
 
-## Data
+```bash
+python3 scripts/pathway_enrichment.py
+python3 scripts/regenerate_figures.py
+```
 
-Large data files (VCFs, alignments, reference annotations, figures,
-reports) are not included in this repository — they are released
-separately as a supplementary archive accompanying the thesis. See
-`.gitignore` for the file patterns excluded from version control.
+`pathway_enrichment.py` calls the g:Profiler REST API and therefore requires
+network access. `regenerate_figures.py` writes synchronized copies to
+`supplementary_materials/figures/` and `thesis/figures/`.
 
-## Methods
+## Building The Thesis
 
-* **Aligner:** minimap2 v2.28, preset `asm5`
-* **Variant caller:** paftools.js (min alignment length 10 kb, min
-  confident alignment length 50 kb, min MAPQ 60)
-* **Variant filter:** QUAL ≥ 40, non-missing ALT
-* **Annotation reference:** NCBI GFF3 (GCF_003668045.1) and Ensembl GTF
-  release 105
-* **DEG threshold:** expression cutoff = 1, proportion threshold = 0.85,
-  limma + Benjamini–Hochberg
-* **DAS threshold:** FDR ≤ 0.05 AND |ΔPSI| ≥ 0.1, skipped-exon events only
-* **Priority score:** `N_DEG_lineages + N_DAS_lineages + 2 × has_CDS_variant`
-  (range 0–10)
+From the repository root:
 
-## Thesis
+```bash
+cd thesis
+tectonic thesis.tex
+```
 
-This code accompanies the M.Tech thesis at the Indian Institute of
-Technology Madras. The thesis manuscript and full data archive are
-provided as supplementary materials with the thesis submission.
+The citation style is `unsrtnat`, so numbered references follow first
+appearance in the manuscript.
+
+## Main Methods
+
+* Variant calling: CHO-K1 assembly versus CriGri-PICR reference with
+  minimap2 v2.28 and `paftools.js`; QUAL >= 40; non-missing ALT.
+* Differential expression: expression cutoff 1, replicate proportion
+  threshold 0.85, limma with Benjamini-Hochberg correction.
+* Differential splicing: skipped-exon events only; FDR <= 0.05 and
+  `|delta PSI| >= 0.1`.
+* Priority score: `N_DEG_lineages + N_DAS_lineages + 2 * has_CDS_variant`.

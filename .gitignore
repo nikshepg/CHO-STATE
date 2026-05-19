@@ -1,19 +1,33 @@
-# ============================================================
-# CHO-STATE .gitignore
-# Excludes large data files, binary outputs, and intermediates.
-# Keeps source code (.py, .ipynb), README files, and small CSV
-# result tables. See supplementary_materials/ for the full data
-# archive (released separately, not in git).
-# ============================================================
+# OS/editor noise
+.DS_Store
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# ---- Sequencing / genomics data ----
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*_executed.ipynb
+*.nbconvert.ipynb
+
+# Raw genomics and sequencing data
 *.fastq
 *.fastq.gz
 *.fq
 *.fq.gz
+*.sra
+*.sam
 *.bam
 *.bai
-*.sam
 *.cram
 *.crai
 *.vcf
@@ -21,10 +35,6 @@
 *.bcf
 *.paf
 *.paf.gz
-*.maf
-*.sra
-
-# ---- Genome assemblies and annotations (downloadable references) ----
 *.fa
 *.fna
 *.fasta
@@ -37,105 +47,35 @@
 *.gff3
 *.gff.gz
 *.gff3.gz
-*.2bit
-*.chrom.sizes
 
-# ---- Large analysis outputs ----
+# Large tabular/binary intermediates
+*.xlsx
+*.xls
 *.h5
 *.h5ad
 *.hdf5
-*.pkl
-*.pickle
 *.parquet
 *.feather
+*.pkl
+*.pickle
 
-# ---- Excel data workbooks (large; archived separately) ----
-*.xlsx
-*.xls
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.lof
+*.log
+*.lot
+*.out
+*.toc
 
-# ---- Figures / images ----
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.tif
-*.tiff
-*.svg
-*.pdf
-*.eps
-*.ps
-
-# ---- Reports ----
+# Keep manuscript-ready figures and thesis PDF, ignore other binary reports.
 *.html
-
-# ---- Per-folder data dirs ----
-VCF/
-figures/
-results/
-PICR_assembly_report.txt
-4_subsets_splice_results.xlsx
-CHO_G_L_R subsets.xlsx
-supplementary_materials/01_genomic_variants/cho_k1_vs_picr_*.gz
-supplementary_materials/01_genomic_variants/per_scaffold_vcf/
-supplementary_materials/02_differential_expression/*.xlsx
-supplementary_materials/03_alternative_splicing/*.xlsx
-supplementary_materials/04_multi_omic_integration/*.xlsx
-supplementary_materials/05_reference_annotations/*.gtf.gz
-supplementary_materials/05_reference_annotations/*.gff.gz
-supplementary_materials/05_reference_annotations/*.txt
-supplementary_materials/06_figures/
-supplementary_materials/07_reports/
-
-# ---- Notebook outputs (large rendered notebooks) ----
-*_executed.ipynb
-
-# ---- Python build/cache ----
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# ---- Virtual environments ----
-venv/
-env/
-ENV/
-.venv/
-.env
-
-# ---- Jupyter ----
-.ipynb_checkpoints/
-*.nbconvert.ipynb
-
-# ---- IDE / editor ----
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# ---- OS / temp ----
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# ---- Claude / agent state ----
-.claude/
+*.pdf
+*.png
+!thesis/thesis.pdf
+!thesis/iitm_logo.png
+!thesis/figures/*.pdf
+!thesis/figures/*.png
+!supplementary_materials/figures/*.pdf
+!supplementary_materials/figures/*.png

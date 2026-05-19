@@ -11,9 +11,7 @@ reference (CriGri-PICR). 2,102,522 filtered variants were identified.
 | `gene_variant_counts.csv` | Per-gene variant counts (10,744 genes) with SNP / Insertion / Deletion / CDS / exonic / total / variants-per-kb columns |
 | `top30_genes_by_variant_count.csv` | Top 30 genes ranked by raw total variant count |
 | `top25_genes_by_variant_density.csv` | Top 25 genes ranked by variants per kb (gene length >= 1 kb only) |
-| `cho_k1_vs_picr_filtered_variants.vcf.gz` | Filtered VCF (QUAL >= 40, non-missing ALT), all scaffolds concatenated |
-| `cho_k1_vs_picr_assembly_alignment.paf.gz` | Sorted minimap2 PAF alignment (asm5 preset) |
-| `per_scaffold_vcf/` | 51 per-scaffold VCF files (one per CriGri-PICR scaffold with detected variants) |
+| Raw VCF/PAF files | Excluded from git; retained in the external thesis data archive |
 
 ## Column definitions — `gene_variant_counts.csv`
 
@@ -36,5 +34,4 @@ reference (CriGri-PICR). 2,102,522 filtered variants were identified.
 * Variant caller: `paftools.js` with minimum alignment length 10 kb, minimum
   confident alignment length 50 kb, minimum mapping quality 60
 * Filter: QUAL >= 40 and non-missing ALT alleles
-* Annotation: interval-tree intersection against
-  NCBI GFF3 GCF_003668045.1 (provided in folder `05_reference_annotations/`)
+* Annotation: interval-tree intersection against NCBI GFF3 GCF_003668045.1

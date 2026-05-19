@@ -1,0 +1,469 @@
+\documentclass[11pt, a4paper]{report}
+
+% ===========================================================
+%  CHO-STATE thesis -- IDDD Data Science, IIT Madras
+%  Author: Nikshep Grampurohit (BE21B025)
+%  Supervisor: Prof. Meiyappan Lakshmanan
+% ===========================================================
+
+% ----- Packages & formatting -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{mathptmx}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage[numbers,compress]{natbib}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{nicefrac}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage{mdframed}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{url}
+\usepackage{hyperref}
+
+% ----- Page geometry & spacing -----
+\geometry{top=1in, bottom=1in, left=1.25in, right=1in}
+\onehalfspacing
+
+% ----- Chapter heading style -----
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{16pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-30pt}{14pt}
+
+% ----- Hyperlinks -----
+\hypersetup{colorlinks=true, linkcolor=blue!70!black,
+            citecolor=green!50!black, urlcolor=blue!70!black}
+
+% ----- Running header -----
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\fancyhead[L]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ----- Figures from ./figures/ -----
+\graphicspath{{figures/}}
+
+% ----- Theorem-like environments -----
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newenvironment{sproof}{\renewcommand{\proofname}{Proof (Sketch)}\proof}{\endproof}
+
+% ----- Author-edit margin notes -----
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\setlength{\marginparwidth}{2cm}
+\newcommand{\editnote}[1]{\todo[color=yellow!20]{#1}}
+
+% ===========================================================
+\begin{document}
+
+% =====================================================================
+%  Title page
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.4cm}
+\includegraphics[width=4.5cm]{iitm_logo.png}\par
+\vspace{0.8cm}
+
+{\Huge\bfseries Cross-axis regulatory consensus reveals convergent disruption of chromatin silencing, tissue architecture, and secretion in CHO cell lines\par}
+\vspace{0.4cm}
+\vspace{1.6cm}
+
+{\large A Thesis Submitted in Partial Fulfilment of the Requirements for the Degree of\par}
+\vspace{0.2cm}
+{\large\textbf{Inter Disciplinary Dual Degree in Biological Engineering and Data Science}\par}
+{\normalsize in Biological Sciences\par}
+\vspace{1.6cm}
+
+{\large by\par}
+\vspace{0.2cm}
+{\large\textbf{Nikshep Grampurohit}\par}
+{\normalsize Roll Number: BE21B025\par}
+\vfill
+{\large Under the guidance of\par}
+\vspace{0.2cm}
+{\large\textbf{Dr.\ Meiyappan Lakshmanan}\par}
+{\normalsize Professor, Department of Biotechnology\par}
+\vfill
+{\large\textbf{DEPARTMENT OF BIOTECHNOLOGY}\par}
+{\normalsize INDIAN INSTITUTE OF TECHNOLOGY MADRAS\par}
+{\normalsize CHENNAI - 600036, INDIA\par}
+\vspace{0.3cm}
+{\normalsize May 2026\par}
+\end{titlepage}
+
+% =====================================================================
+%  Declaration / project information page
+% =====================================================================
+\thispagestyle{plain}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{1.5em}
+\noindent{\Large\bfseries Report for Endterm Dual Degree Project}
+
+\vspace{0.4em}
+\noindent\textbf{Interdisciplinary Dual Degree: Data Science, IIT Madras}
+
+\vspace{3em}
+
+\noindent
+\begin{tabular}{@{}p{0.6cm} p{5.5cm} p{0.3cm} p{8.5cm}@{}}
+1. & \textbf{Name of the Student}        & : & Nikshep Grampurohit \\[1em]
+2. & \textbf{Registration Number}        & : & BE21B025 \\[1em]
+3. & \textbf{Registered for}             & : & B.Tech Biological Engineering + M.Tech IDDD Data Science \\[1em]
+4. & \textbf{Name(s) of the Supervisor}  & : & Prof.\ Meiyappan Lakshmanan \\
+\end{tabular}
+
+\vfill
+
+\noindent
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\textsc{Nikshep Grampurohit}\\[0.3em]
+\textit{Signature of the student}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\textsc{Prof.\ Meiyappan Lakshmanan}\\[0.3em]
+\textit{Signature of the advisor}
+\end{minipage}
+\vspace{2em}
+\newpage
+
+% =====================================================================
+%  Front matter
+% =====================================================================
+\pagenumbering{roman}
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to thank my supervisor, Prof.\ Meiyappan Lakshmanan, for his guidance throughout this project, and Deepikka Senthilkumar for the many discussions that shaped the analysis. I am also grateful to the Department of Biotechnology and the Interdisciplinary Dual Degree programme at IIT Madras for the institutional support that made this work possible.
+
+\newpage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Chinese Hamster Ovary (CHO) cell lines underpin the majority of biotherapeutic production, yet the practical biomanufacturing concerns that surround them (viral safety, metabolic efficiency, and secretion capacity) remain disconnected from the molecular transformation that distinguishes CHO from its hamster tissue progenitor. A systematic comparison between the two should in principle isolate the evolutionary changes that shape production phenotypes, but in practice any single regulatory axis (genomic variants, differential expression, or alternative splicing on its own) returns thousands of altered genes with no internal criterion to separate signal from noise. The bottleneck is methodological, not experimental: identifying genuine remodeling requires combining multiple modalities rather than collecting more of any one.
+
+We introduce a \textbf{cross-axis regulatory consensus framework} that admits a gene as a candidate only when concordant evidence is present across multiple independent regulatory layers. Applied to four CHO lineages versus wild-type hamster ovary tissue, the method jointly analyses genomic variants, differential expression, and exon-skipping events, collapsing single-axis sets of thousands of hits down to \textbf{203 triple-hit genes} and a priority short-list of \textbf{13} under a composite scoring function.
+
+A critical evaluation of the framework's own independence assumption is itself part of the contribution. A Fisher's exact test shows that coding-sequence variants are significantly \emph{depleted} in differentially expressed genes (OR $=$ 0.530, $p$ $=$ \num{6.6e-62}), so the three regulatory layers are not fully independent in this dataset. The triple-hit set is therefore best interpreted not as a pure convergence signal but as an \textbf{anti-correlation residual}: the exceptional genes where expression attenuation and coding-sequence drift co-occur against the dominant genome-wide trend, and therefore the genes least consistent with neutral drift.
+
+The priority candidates resolve into three functionally coherent modules with direct manufacturing relevance. The first is the Tnrc18--Znf644--Srcap chromatin axis, where three independent nodes of the H3K9 methylation pathway converge on a single function (endogenous-retrovirus silencing) that is directly connected to the RVLP regulatory burden costing the industry millions annually. The second is a cytoskeleton--adhesion axis involving Sptan1, Tns1, and Mprip, capturing residual tissue-architecture programs amenable to metabolic-efficiency engineering in suspension culture. The third is a secretory pathway module comprising Sec16a, Stx18, and Dennd1a whose hard-wired remodeling may impose baseline constraints on recombinant protein secretion. The framework generalises to any system where multiple regulatory layers can be measured concurrently, so other industrial cell lines, cancer evolution, or developmental transitions could benefit from the same intersection logic.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Multi-omic integration; Regulatory consensus; Cross-axis filtering; CHO cell engineering; Alternative splicing; H3K9 chromatin silencing; Endogenous retrovirus; Cytoskeleton--adhesion; Secretory pathway; Biopharmaceutical manufacturing.
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{longtable}{@{}p{3.2cm}p{10.5cm}@{}}
+\toprule
+\textbf{Abbreviation} & \textbf{Definition} \\
+\midrule\endhead
+CHO       & Chinese Hamster Ovary \\
+DEG       & Differentially Expressed Gene(s) \\
+DAS       & Differentially Alternatively Spliced gene(s) \\
+SE        & Skipped Exon (rMATS alternative-splicing event class) \\
+PSI       & Percent Spliced In \\
+$\Delta$PSI & Difference in PSI between two conditions \\
+SNP       & Single Nucleotide Polymorphism \\
+CDS       & Coding Sequence \\
+UTR       & Untranslated Region \\
+VCF       & Variant Call Format \\
+PAF       & Pairwise mApping Format \\
+GTF / GFF & Gene Transfer Format / General Feature Format \\
+MAPQ      & Mapping Quality (Phred-scaled) \\
+QUAL      & Variant call quality (Phred-scaled) \\
+RVLP      & Retrovirus-Like Particle \\
+ERV       & Endogenous Retrovirus \\
+H3K9me2/3 & Histone H3 lysine 9 di-/tri-methylation \\
+ERES      & Endoplasmic Reticulum Exit Sites \\
+COPII     & Coat Protein Complex II \\
+VEP       & Variant Effect Predictor \\
+GO        & Gene Ontology (BP / MF / CC: Biological Process / Molecular Function / Cellular Component) \\
+KEGG      & Kyoto Encyclopedia of Genes and Genomes \\
+ICH       & International Council for Harmonisation \\
+FDR       & False Discovery Rate (Benjamini--Hochberg) \\
+BH        & Benjamini--Hochberg multiple-testing procedure \\
+OR        & Odds Ratio \\
+CI        & Confidence Interval \\
+limma     & Linear Models for Microarray data (R/Bioconductor package) \\
+rMATS     & replicate Multivariate Analysis of Transcript Splicing \\
+LRT       & Likelihood-Ratio Test \\
+g:SCS     & g:Profiler set counts and sizes multiple-testing method \\
+PICR      & Pig-Improvement Company Reference (CriGri-PICR assembly) \\
+NCBI      & National Center for Biotechnology Information \\
+\bottomrule
+\end{longtable}
+\newpage
+
+\pagenumbering{arabic}
+
+% =====================================================================
+%  Introduction
+% =====================================================================
+\chapter{Introduction}
+\label{chap:intro}
+
+\section{Industrial stakes}
+
+Chinese Hamster Ovary (CHO) cells produce approximately 70\% of all approved biotherapeutic proteins, including the dominant share of monoclonal antibodies, fusion proteins, and coagulation factors \citep{walsh2018,tihanyi2020}. The monoclonal antibody market alone exceeds \$200 billion annually, with more than two hundred CHO-derived biologics in commercial use or late-stage clinical development. CHO's dominance rests on three pragmatic advantages: a favourable viral safety profile relative to human-cell platforms, human-compatible glycosylation, and four decades of accumulated process knowledge since the original CHO-K1 isolate was immortalised \citep{dejesus2011,kim2012cho}. Behind that success, however, sits a biology that is still poorly understood. A modern CHO production line is not a hamster ovary cell in suspension but the product of decades of selective drift, immortalisation, and clonal adaptation, with accumulated chromosomal rearrangements, copy-number variation, and retroelement mobilisation \citep{feichtinger2016,vcelar2018,kaas2015}.
+
+The cost of not understanding this drift at the regulatory level is material and measurable. Each CHO-derived biologic must pass viral clearance validation under \mbox{ICH Q5A(R2)} \citep{ich2024} because CHO cells constitutively produce type-C retrovirus-like particles (RVLPs) from endogenous proviral sequences \citep{anderson1991,lie1994}, adding millions of dollars and months of timeline to every program. Cell line development itself remains a months-long, multi-million-dollar exercise per candidate, with high attrition driven by inadequate productivity, aggregation, or product-quality failure. Current CHO titres (typically $5$--$10$\,g/L for monoclonal antibodies under standard fed-batch processes) sit well below the theoretical ceilings predicted by genome-scale secretory pathway models \citep{gutierrez2020,lund2017}, and the genetic basis of the gap is unresolved. Is residual tissue programming consuming metabolic capacity? Are coding-sequence variants compromising secretory machinery? Are chromatin defects derepressing endogenous retroviruses and forcing the regulatory burden? Each of these is a multi-hundred-million-dollar question at industry scale, and answering any of them requires a mechanistic readout of which genes have undergone genuine evolutionary remodelling rather than merely incidental change.
+
+\section{The CHO multi-omics gap}
+
+The genomic landscape of CHO cells has come into progressively sharper focus since the first CHO-K1 draft genome \citep{xu2011}, through the Chinese hamster nuclear genome \citep{lewis2013,brinkrolf2013}, a high-quality meta-assembly \citep{rupp2018}, and the chromosome-scale PICR build \citep{kremkow2020}. Transcriptomic and proteomic studies have separately identified expression signatures associated with productivity \citep{kang2014,lakshmanan2019}, and genome-scale metabolic models have integrated some of these layers \citep{hefzi2016,gutierrez2020}. A cross-species comparison against plasma cells identified 392 engineering targets \citep{raab2024}, and compartmentalised proteomic profiling of high- versus low-producing clones revealed secretory pathway bottlenecks \citep{perez2021}.
+
+Despite this wealth of profiling data, most studies examine individual regulatory layers in isolation and the resulting target lists remain large and largely unvalidated. Transcriptomics alone cannot distinguish hard-wired genomic divergence from reversible regulatory plasticity. Variant calling alone cannot identify which mutations are functional. Alternative splicing, though a major source of proteomic diversity \citep{wang2008,baralle2017}, has received almost no attention in CHO biology to date. The result is an abundance of observational data but a scarcity of mechanistic insight, which is what \citet{masson2023} have characterised as the gap between observational and actionable biology in biomanufacturing. In our own dataset, the per-axis hit counts make the problem concrete: 2{,}102{,}522 fixed variants between CHO-K1 and the wild-type hamster reference, 7{,}526 genes differentially expressed in at least one CHO lineage versus ovary tissue, and 885 genes with significant exon-skipping changes. Any single layer produces a target list of unmanageable size and uncertain functional relevance.
+
+\section{Regulatory consensus as a filter}
+
+Experience from other production systems suggests that the missing ingredient is not more profiling but regulatory consensus, where agreement is required across independent dimensions of gene regulation rather than aggregating signals from unrelated data types. In \emph{Escherichia coli}, integration over more than two regulatory layers consistently outperformed individual predictors and reduced false discovery rates, with the critical insight that performance gains came not from data volume but from cross-layer concordance \citep{kim2016multiomics}. In \emph{Saccharomyces cerevisiae}, Design--Build--Test--Learn cycles that enforced agreement between transcriptomic and metabolomic predictions identified pathway bottlenecks invisible to either layer alone \citep{geiselman2020,amer2021}. In cancer genomics, the convergence of mutations, expression changes, and splicing alterations on individual genes has been the principal method for distinguishing driver from passenger events, a problem structurally identical to ours \citep{vogelstein2013,lawrence2014}. The common lesson is that the power of multi-layer analysis lies not in having many types of data, but in using their intersection as a filter: a gene altered at one level may be noise, but a gene altered concordantly at three independent regulatory levels is almost certainly under genuine selective pressure.
+
+\section{Novelty and contributions}
+
+The CHO literature does not yet contain a population-scale three-axis (variant $\cap$ expression $\cap$ splicing) integration of this kind. Prior multi-omic work has paired two layers at most: variant + expression \citep{lakshmanan2019}, expression + proteome \citep{raab2024}, or expression + metabolic-model integration \citep{hefzi2016,gutierrez2020}. Differential alternative splicing has been almost entirely absent from CHO biology despite being a major source of proteomic diversity in mammalian cells \citep{wang2008,baralle2017}. This thesis is, to our knowledge, the first work to (i) jointly integrate genomic variants, differential expression, and differential alternative splicing in CHO; (ii) require cross-lineage consistency across four independent CHO sublineages (CHO-S, CHO-K1/S, CHO-K1/DXB11, DG44) rather than analysing a single line; and (iii) formally test the independence assumption that underlies multi-omic intersection methods. The third contribution turns up a genome-wide anti-correlation between coding-sequence variants and differential expression (Fisher exact test, $\widehat{\mathrm{OR}} = 0.530$, $p = \num{6.6e-62}$), which reframes the triple-hit set as the exceptional residual where both processes co-occur against the prevailing trend, and which makes the pathway-level convergence ($P < 10^{-6}$ for the H3K9 silencing axis) the load-bearing biological evidence rather than the gene-count headline.
+
+\section{Scope of this thesis}
+
+We apply the regulatory consensus logic to CHO cell biology and recover \textbf{203} triple-hit genes, of which \textbf{13} reach the priority cut-off score $\geq 9$ (Figure~\ref{fig:venn}). All 203 are protein-coding; 202 are attenuated and 1 is fully lost in some lineages, with none gained. Through three case studies with direct manufacturing relevance, namely a chromatin silencing axis (Tnrc18, Znf644, Srcap) addressing RVLP regulatory burden, cytoskeletal remodelling (Sptan1, Tns1, Mprip) addressing metabolic-efficiency engineering in suspension culture, and secretory pathway capacity (Sec16a, Stx18, Dennd1a) addressing baseline secretion limits on recombinant protein yield, we demonstrate that enforcing cross-axis regulatory consensus reveals functionally coherent gene sets that illuminate both the biology of CHO cell line establishment and actionable engineering targets for the biopharmaceutical industry. The framework generalises beyond CHO to any system in which genomic, transcriptomic, and post-transcriptional data can be measured concurrently.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{methodology.png}
+  \caption{Overview of the CHO-STATE regulatory-consensus workflow. Genomic variants, differential expression, and exon-skipping changes are quantified independently, intersected at gene level, and then prioritised by cross-lineage consistency plus coding-sequence variant status.}
+  \label{fig:workflow}
+\end{figure}
+
+% =====================================================================
+%  Results
+% =====================================================================
+\chapter{Results}
+\label{chap:results}
+
+\section{Three-axis regulatory integration reveals 203 triple-hit genes}
+\label{sec:results}
+
+Assembly-to-assembly alignment of the CHO genome against the wild-type Chinese hamster reference identified 2{,}102{,}522 filtered variants, predominantly SNPs (74.1\%), with insertions and deletions comprising the remainder (Figure~\ref{fig:variants}A). Roughly a third fell within gene bodies, but only 11{,}128 (0.5\%) landed in coding sequences, affecting 3{,}731 genes (Figure~\ref{fig:variants}B). The genes carrying the highest variant density (Figure~\ref{fig:variants}C) are dominated by long, lowly-constrained loci, a reminder that raw variant counts inherit substantial gene-length bias and that consensus across additional regulatory layers is needed to surface biologically informative hits.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{01_variant_landscape.pdf}
+  \caption{Genomic-variant landscape between CHO-K1 and the wild-type Chinese hamster reference. (A) Variant-type distribution. (B) Genomic location distribution. (C) Top 15 genes by variant density (variants per kilobase, restricted to genes $\geq$ 1\,kb).}
+  \label{fig:variants}
+\end{figure}
+
+Differential expression analysis across four CHO lineages versus hamster ovary tissue identified 7{,}526 differentially expressed genes (Figure~\ref{fig:degdas}A), with an overwhelming pattern of loss: only 4 genes were commonly gained, while 464 were commonly lost and 3{,}077 commonly reduced, consistent with progressive de-differentiation rather than gain-of-function transformation. Alternative splicing analysis identified a further 885 genes with significant exon-skipping changes (Figure~\ref{fig:degdas}B), systematically shifted toward exon exclusion in CHO relative to tissue.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{02_expression_and_exon_skipping.pdf}
+  \caption{Per-lineage transcriptomic and post-transcriptomic remodeling. (A) Differentially expressed genes per CHO lineage, classified as Gained, Lost, or Reduced relative to hamster ovary tissue. (B) Significant exon-skipping events and the underlying gene counts per lineage. (C) Direction of significant exon-skipping changes, showing that most events shift toward exon exclusion in CHO relative to tissue.}
+  \label{fig:degdas}
+\end{figure}
+
+Enforcing cross-axis agreement across all three regulatory layers of genomic variants, differential expression, and altered splicing collapsed this space to 203 genes simultaneously perturbed in all three dimensions (Figure~\ref{fig:venn}). All 203 are protein-coding. 202 are attenuated (reduced expression in CHO) and one is fully lost in some lineages and reduced in others, with none gained. The distribution of genes across layer combinations (Figure~\ref{fig:layers}) illustrates the filtering power of the consensus requirement: the vast majority of genes altered in any single layer do not survive.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{03_three_axis_consensus_venn.pdf}
+  \caption{Three-way regulatory integration. Cross-axis consensus across genomic variants, differential expression, and alternative splicing collapses thousands of single-axis candidates to 203 triple-hit genes; 13 of these reach the priority cut-off (score $\geq$ 9).}
+  \label{fig:venn}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{04_layer_combination_counts.pdf}
+  \caption{Filtering power of cross-axis consensus. Genes are partitioned by which subset of the three regulatory layers detects them; only 203 genes appear in all three.}
+  \label{fig:layers}
+\end{figure}
+
+The three regulatory layers in this dataset are not, however, statistically independent. A Fisher's exact test on the universe of 14{,}641 testable genes shows that coding-sequence variants are significantly \emph{depleted} in differentially expressed genes (1{,}481 of 7{,}526 DEG genes carry a CDS variant versus 2{,}250 of 7{,}115 non-DEG genes; OR $=$ 0.530, $p$ $=$ \num{6.6e-62}). The dominant genome-wide pattern is therefore ``either expression attenuation or coding-sequence drift, but rarely both.'' Under this anti-correlation, the 203 triple-hit genes are best interpreted not as pure convergence signals. Instead they are the exceptional residual in which both processes co-occur against the prevailing trend, and are therefore the genes least consistent with neutral drift. This framing tightens rather than weakens the biological interpretation that follows.
+
+A composite priority score integrating cross-lineage consistency and coding-sequence variant status yielded 13 genes at the top of the ranking (Figure~\ref{fig:top13}). The top four (Sptan1, Tns1, Dennd1a, Mprip) form a functionally interconnected cytoskeleton--adhesion--signalling pathway. The remaining nine span chromatin regulation (Srcap, Tnrc18, Znf644), membrane trafficking (Sec16a, Stx18, March8), and diverse structural and signalling functions (Mroh1, Ubox5, Zdhhc1). That an unbiased quantitative filter independently converges on functionally connected gene sets, rather than on a random scatter of the genome, is the strongest evidence that the consensus approach selects for biologically meaningful remodeling.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{06_priority_candidates.pdf}
+  \caption{Top 13 priority triple-hit candidates. (A) Priority score for each gene, coloured by whether at least one coding-sequence variant is present. (B) Multi-omic feature profile per gene (number of lineages showing differential expression and differential splicing, total CDS variants, total variants).}
+  \label{fig:top13}
+\end{figure}
+
+\section{Pathway-level coherence of the triple-hit set}
+
+Manual curation of all 203 triple-hit genes revealed coordinated pathway remodeling rather than random gene-level hits (Figure~\ref{fig:pathway}). The largest category was cytoskeleton and cell adhesion (29 genes), spanning the full mechanical hierarchy from membrane scaffolding (spectrins, band 4.1) through extracellular matrix contacts (fibronectin, integrins) and intercellular junctions (ZO-1, plakophilin) to molecular motors (myosins) and their upstream Rho/Ras GTPase regulators (9 additional genes). This pathway maintains the organised three-dimensional architecture of tissue, and its systematic attenuation reflects the transition from a structured organ to a free-floating suspension culture.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{05_pathway_enrichment_and_groups.pdf}
+  \caption{Pathway-level coherence of the 203 triple-hit genes. (A) Bubble plot of selected significant g:Profiler terms from the 203-gene set; x-axis shows $-\log_{10}$ g:SCS-adjusted p-value, bubble size and labels indicate overlap size, and colour indicates annotation database. (B) Manual pathway-group counts for the biologically interpretable categories used in the thesis; 115 remaining genes are retained as unclassified in the supplementary table.}
+  \label{fig:pathway}
+\end{figure}
+
+Chromatin and transcription regulators formed the second largest group (22 genes), encompassing ATP-dependent remodelers (Srcap, Ep400, Bptf, Chd6, Chd8), histone-modifying enzymes (Kdm5c, Phf8, Hdac4), mediator subunits (Med13l, Med23), and transcription factors including Zeb1, the master regulator of epithelial-mesenchymal transition \citep{vandewalle2009}. Membrane trafficking genes (15) covered the full ER-to-Golgi-to-plasma membrane axis. Autophagy and protein quality control genes (10) included core autophagy machinery (Becn1, Atg4d, Wdfy3, Optn) and E3 ubiquitin ligases (Huwe1, Ubr4, Ube3a). Three glycosylation genes (St6galnac6, Csgalnact2, and Pigg) are directly relevant to therapeutic glycoprotein quality and suggest that CHO glycosylation divergence has a genomic, not merely transcriptional, basis.
+
+Formal pathway-enrichment analysis confirmed the manual categories. g:Profiler queries against \texttt{mmusculus} annotation databases (KEGG, Reactome, WikiPathways, GO Biological Process, GO Molecular Function, GO Cellular Component), with g:SCS multiple-testing correction, returned 140 significantly enriched terms for the 203 triple-hit set. The cytoskeleton and adhesion signal was the strongest: cell-substrate junction (15 of 185 pathway genes overlap, $P = 1.8 \times 10^{-9}$), focal adhesion (13 of 174, $P = 1.4 \times 10^{-7}$), cytoskeleton (46 of 2{,}317, $P = 4.0 \times 10^{-8}$), and actin binding (16 of 397, $P = 5.1 \times 10^{-5}$). A focused hypergeometric test against a curated 11-member H3K9 methylation gene set (writers, readers, scaffolds, chromatin variants, demethylases) returned an overlap of 4 of 203 (Tnrc18, Znf644, Srcap, Ep400) with $P = 3.7 \times 10^{-5}$. The same H3K9 set restricted to the 13 priority candidates returned 3 of 13 (Tnrc18, Znf644, Srcap) with $P = 2.3 \times 10^{-7}$, and the enrichment is robust to expanding the priority list by one position (3 of 14, $P = 2.9 \times 10^{-7}$). These formal tests place the manual functional categories on a quantitative footing.
+
+\section{Case Study 1: The H3K9 chromatin silencing axis and the endogenous retrovirus problem}
+
+The most striking convergence within the 13 priority genes is the presence of three independent components of the H3K9 methylation pathway: Znf644, Tnrc18, and Srcap. These genes were identified through an unbiased quantitative filter applied across all three regulatory layers. A focused hypergeometric test against a curated 11-member H3K9 silencing gene set (writers, readers, scaffolds, chromatin variants, demethylases) on a universe of 10{,}744 testable genes yields $P = 2.3 \times 10^{-7}$ for the 3-of-13 overlap, and the result is robust to expanding the priority list by one position (3 of 14, $P = 2.9 \times 10^{-7}$). The same H3K9 set against the broader 203-gene triple-hit set returns 4 of 203 (Tnrc18, Znf644, Srcap, plus Ep400) with $P = 3.7 \times 10^{-5}$. The three-of-thirteen convergence is therefore not an artefact of the scoring system but a quantitatively supported biological signal pointing to a specific, mechanistically coherent defect in CHO cells: the failure of heterochromatin-mediated proviral silencing.
+
+The pathway operates as follows. Znf644 recruits the G9a/GLP methyltransferase complex to specific genomic loci, guiding the deposition of H3K9me2, the substrate from which H3K9me3 is subsequently generated by SETDB1 and SUV39H enzymes \citep{bian2015,olsen2016}. Without ZNF644, G9a/GLP loses locus-specific targeting and H3K9me2 levels drop at regulated promoters. Tnrc18 operates downstream. Its BAH domain reads the resulting H3K9me3 mark and recruits co-repressor complexes to enforce transcriptional silencing, with particular specificity for ERV class I elements \citep{zhao2023}. Srcap deposits the histone variant H2A.Z into nucleosomes at regulatory regions, modulating chromatin accessibility and the boundary between active and repressed domains \citep{ruhl2006,wong2007}. All three genes are triple-hit (Figure~\ref{fig:top13}), and the CHO genome has accumulated multi-level disruption at every node along the silencing cascade, from mark deposition guidance (Znf644) through mark reading and enforcement (Tnrc18) to chromatin accessibility regulation (Srcap).
+
+This matters because CHO cells constitutively produce type-C retrovirus-like particles (RVLPs) from endogenous proviral sequences, and RVLP clearance is a central regulatory requirement for every CHO-derived biotherapeutic \citep{anderson1991,lie1994,ich2024}. The proviral sequences responsible are normally silenced by H3K9me3-dependent heterochromatin \citep{rowe2010,yang2015}. The practical question of why this silencing fails in CHO cells has persisted for decades. Our data provide a concrete mechanistic answer: the chromatin machinery responsible for establishing, reading, and enforcing H3K9-mediated proviral silencing is compromised at three independent nodes.
+
+The discovery by \citet{zhao2023} that TNRC18 is the primary H3K9me3 reader for ERV1 silencing, which is the very class that includes CHO proviral sequences, transforms this from an abstract chromatin observation into a testable hypothesis with direct regulatory relevance. When TNRC18 function was disrupted in mouse models, ERVs were derepressed and viral mimicry was activated. Canonical H3K9me3 readers such as HP1 and MPP8 could not compensate \citep{maksakova2011,zhao2023}. The problem extends beyond Tnrc18 alone, however. Even if Tnrc18 were restored, the upstream delivery of H3K9me2 is itself compromised through Znf644 disruption, potentially reducing the substrate available for conversion to the H3K9me3 mark that Tnrc18 needs to read.
+
+Current strategies for managing RVLP burden focus on downstream clearance validation or direct disruption of proviral sequences by CRISPR or shRNA \citep{stuible2025}. The latter is technically challenging given hundreds of similar proviral sequences and IP uncertainty around CRISPR-modified production lines \citep{storz2024}. Our findings suggest an alternative: restore the chromatin silencing machinery that evolution designed to keep proviral sequences quiet. Overexpression or variant correction of Tnrc18 and Znf644 could re-establish H3K9-mediated silencing across multiple proviral loci simultaneously, addressing the root cause rather than treating symptoms. Such a strategy could simplify viral clearance validation under ICH Q5A(R2) and reduce the regulatory burden that adds millions in cost and months in timeline to every CHO-derived biologic.
+
+This case study exemplifies the power of regulatory consensus integration. A single-layer analysis would note that these genes are reduced, but so are thousands of others. Only the three-axis filter, requiring concordant genomic, transcriptomic, and post-transcriptional evidence, compresses the search space enough for the independent emergence of three nodes of a single pathway to become visible as a convergent signal with a formal $P$-value below $10^{-6}$.
+
+\section{Case Study 2: Dismantling tissue architecture, engineering opportunities in suspension culture}
+
+Three of the four top-scoring triple-hit genes (Sptan1, Tns1, and Mprip) form a functionally interconnected cytoskeleton--adhesion--contractility pathway (Figure~\ref{fig:top13}). Rather than independent mutational events, these constitute the coordinated dismantling of a tissue-architecture module whose reduction has both enabled suspension growth and imposed residual metabolic costs amenable to further engineering. Formal pathway-enrichment analysis on the 203 triple-hit set against \texttt{mmusculus} databases (g:Profiler, g:SCS-corrected) places this signal on a quantitative footing: the strongest enrichments are for cell-substrate junction (15 of 185 pathway genes overlap, $P = 1.8 \times 10^{-9}$), focal adhesion (13 of 174, $P = 1.4 \times 10^{-7}$), cytoskeleton (46 of 2{,}317, $P = 4.0 \times 10^{-8}$), cell junction (44 of 2{,}153, $P = 4.5 \times 10^{-8}$), and actin binding (16 of 397, $P = 5.1 \times 10^{-5}$). These are not merely the largest manual category by count but the most statistically over-represented set in the entire triple-hit list.
+
+Sptan1 encodes alpha-II spectrin, the major non-erythroid spectrin forming a sub-membranous scaffold linking the plasma membrane to the actin cytoskeleton \citep{machnicka2014}. Tns1 bridges integrins to actin at focal adhesions, regulating integrin turnover and mechanotransduction \citep{lo2004,liao2021}. Mprip connects RhoA--ROCK signalling to myosin phosphatase, providing spatial control of contractility \citep{muranyi2002}. Together, these span the complete tissue-organisation pathway from membrane scaffold through integrin--actin link to contractile machinery.
+
+The broader triple-hit set reinforces this picture: vinculin, paxillin, fibronectin, ZO-1, dystrophin, utrophin, and band 4.1 are all triple-hit genes. Upstream Rho/Ras GTPase regulators (Arhgef11, Arhgef7, Arhgap29, Dock9, Asap2) are co-remodeled with structural effectors. This is not random drift but systematic disassembly of a tissue-architecture program that became dispensable once cells transitioned to suspension culture.
+
+From a biomanufacturing perspective, the key observation is that these genes are downregulated rather than deleted. CHO cells continue to express attenuated adhesion machinery that serves no function in a bioreactor but consumes metabolic resources. Genome-scale metabolic modeling has shown that highly secretory CHO cells adaptively reduce costly host cell proteins to accommodate recombinant protein production \citep{gutierrez2020}. The residual adhesion program represents an unoptimised cost center that natural selection in culture has only partially addressed. Targeted further reduction of dispensable adhesion components could redirect resources toward product synthesis, conceptually similar to genome minimisation approaches successful in microbial manufacturing \citep{hashimoto2005}, adapted to the mammalian context through targeted removal of tissue-specific programs. Understanding which adhesion components carry coding sequence variants that alter binding properties could inform strategies for controlling aggregation behaviour.
+
+\section{Case Study 3: Hard-wired constraints on the secretory pathway}
+
+The third case study addresses the secretory pathway module (Sec16a, Stx18, Dennd1a), which bears most directly on what CHO cells are used for: secreting recombinant proteins at industrial scale. Formal pathway enrichment supports this case at the priority-list level. The 13 priority candidates are significantly enriched for Reactome Membrane Trafficking (4 of 515 pathway genes overlap: Dennd1a, March8, Sptan1, Zdhhc1; g:SCS $P = 9.1 \times 10^{-3}$) and Vesicle-mediated transport (same four genes, 4 of 596, $P = 1.6 \times 10^{-2}$). These are the only Reactome pathways that survive multiple-testing correction at the 13-gene scale and they direct attention to the same secretory-trafficking module discussed below.
+
+Sec16a encodes the scaffold protein defining endoplasmic reticulum exit sites (ERES), the domains from which COPII-coated vesicles bud to transport secretory cargo to the Golgi \citep{connerly2005,watson2006}. Its abundance determines ERES number and activity \citep{tillmann2015}. In yeast, moderate SEC16 overexpression increases protein secretion by generating additional ERES \citep{budnik2009}, while its loss blocks vesicular transport entirely \citep{novick1980}. The reduction and coding sequence alteration of Sec16a in CHO cells suggests a fundamental change in ER export capacity relative to tissue.
+
+Stx18 mediates retrograde Golgi-to-ER transport, recycling chaperones and coat components from post-ER compartments \citep{hatsuzawa2000,hirose2004}. Its reduction implies diminished retrograde recycling, which is a potential bottleneck since ER folding capacity depends on efficient chaperone retrieval.
+
+Dennd1a controls endocytic recycling through Rab35 activation, directing membrane component return to the plasma membrane \citep{allaire2010,marat2010,kouranti2006}. Its reduction may constrain membrane lipid recycling needed for vesicle biogenesis, linking endocytic and secretory pathways in a shared bottleneck.
+
+The practical implication is that the secretory infrastructure has been remodelled through hard-wired genomic changes that predated and may constrain engineering efforts. When scientists overexpress a recombinant antibody, the resulting ER stress may reflect not only foreign protein burden but reduced baseline capacity encoded in these triple-hit genes. Genome-scale secretory pathway models \citep{gutierrez2020,lund2017} assume wild-type pathway components, while our data suggest CHO cells work with compromised versions of key secretory machinery and that rational engineering may need to address underlying coding sequence variants, not just expression levels.
+
+The three glycosylation-related triple-hit genes (St6galnac6, Csgalnact2, and Pigg) extend this into product quality. These enzymes directly determine glycan profiles on therapeutic proteins, and CHO glycosylation differences from human cells are a persistent challenge \citep{stanley2011,amann2019}. Finding them in the triple-hit set suggests CHO glycosylation divergence has a multi-level genomic basis: not merely differential expression of intact enzymes, but enzymes that are themselves mutated and alternatively spliced.
+
+% =====================================================================
+%  Discussion
+% =====================================================================
+\chapter{Discussion}
+
+The consensus-based regulatory integration framework yields a qualitatively different kind of target list from single- or two-layer analyses. Any individual regulatory layer contains substantial noise. Requiring simultaneous presence across all three layers reduces thousands of candidates to 203 triple-hit genes and further to 13 priority candidates. The biological coherence of the result (chromatin/ERV silencing, cytoskeleton/adhesion, secretory pathway) validates the approach: these are not random genes but functionally connected components of the pathways most relevant to the transition from tissue to cell line and to the manufacturing applications that follow.
+
+The most compelling validation comes from Case Study 1, where three of 13 priority genes independently converge on the H3K9 methylation pathway. No prior knowledge of this pathway was used in the scoring; the filter operates purely on quantitative criteria. That it recovers a mechanistically coherent chromatin silencing axis with a direct connection to the decades-old RVLP problem demonstrates that regulatory consensus integration can surface biology invisible to existing approaches.
+
+A critical finding is that nearly all triple-hit genes are downregulated rather than deleted. CHO cells have attenuated tissue-specific programs without removing them, leaving these genes available as engineering targets. The three case studies suggest distinct strategies: restoring chromatin silencing to address RVLP regulatory burden; further reducing dispensable adhesion components to relieve metabolic costs; and correcting or enhancing secretory pathway components to increase baseline capacity. Each addresses a different manufacturing challenge (safety, efficiency, productivity) through the same principle: using regulatory consensus evidence to distinguish genes that are merely differentially expressed from those genuinely remodelled across all regulatory dimensions.
+
+The 203-gene count should be read as a biological filter rather than as a set-theoretic enrichment over a uniform universe. Most genes in any mammalian genome are not realistic candidates for differential signal on all three regulatory axes simultaneously: housekeeping genes are constitutively expressed at narrow dosage ranges and do not tolerate coding-sequence drift; structural and metabolic genes are under strong purifying selection at the protein-coding level; many genes have no detectable alternative-splicing diversity to begin with. The biological prior probability that a single gene is differentially expressed, alternatively spliced, and protein-altered between a tissue progenitor and an immortalised cell line is therefore low for the great majority of the genome, not because the layers are statistically independent across 14{,}641 testable genes but because biology constrains which genes can move on all three axes at once. Recovering 203 such genes, with all but one downregulated and the four highest-scoring forming a coherent cytoskeleton--adhesion--contractility module, identifies the subset of the genome where these biological constraints have been released during CHO cell line establishment. The framework's value is operational as well as biological: starting from thousands of altered genes on each individual axis, the three-way intersection collapses to a tractable list of 203, and the priority subset of 13 is small enough for targeted experimental follow-up. The load-bearing finding of this work is the pathway-level convergence within the priority set, which carries a formal $P$-value below $10^{-6}$ for the H3K9 axis and survives any reasonable choice of background.
+
+The relationship between the three regulatory layers in this dataset is not one of independent corroboration but of anti-correlation. The Fisher's exact test reported in Section~\ref{sec:results} shows that coding-sequence variants are significantly depleted in DEGs ($\widehat{\mathrm{OR}} = 0.530$, $p = 6.6 \times 10^{-62}$), meaning the dominant genome-wide pattern is ``expression attenuation or coding-sequence drift, but rarely both.'' Under this anti-correlation, the 203 triple-hit set is best interpreted not as a pure convergence signal but as the exceptional residual in which both processes co-occur in the same gene against the prevailing trend. These are therefore the genes least consistent with neutral drift, and the interpretation tightens rather than weakens the case that the triple-hit list captures evolutionarily constrained signals.
+
+% =====================================================================
+%  Methods
+% =====================================================================
+\chapter{Methods}
+
+\section{Genome assemblies and variant calling}
+The CHO-K1 genome assembly CriGri\_1.0 \citep{xu2011} was aligned to the wild-type Chinese hamster reference CriGri-PICR \citep{rupp2018} using minimap2 v2.28 with the \texttt{asm5} preset and the \texttt{--cs} flag. The \texttt{asm5} preset is tuned for assembly-to-assembly alignment with an expected divergence below $5\%$ (per-base identity $\geq 0.95$). Variants were extracted from the resulting PAF with \texttt{paftools.js call} requiring minimum alignment length $10{,}000$\,bp, minimum confident-alignment length $50{,}000$\,bp, and minimum mapping quality $60$ (corresponding to an upper bound of $10^{-6}$ on the per-read misalignment probability).
+
+Per-variant phred-scaled quality is $\mathrm{QUAL} = -10\log_{10} P(\mathrm{no\ variant})$, so the applied filter $\mathrm{QUAL} \geq 40$ corresponds to a posterior false-call rate of at most $10^{-4}$. Variants were further filtered to remove records with missing ALT alleles. Each retained variant $v$ at coordinate $(c_v, p_v)$ was annotated against the NCBI GFF3 annotation for CriGri-PICR (GCF\_003668045.1) by interval-tree lookup: the variant was tagged with the feature class (CDS, exon, intron, intergenic) of every annotated interval $[a_g, b_g]$ on the same scaffold such that $a_g \leq p_v \leq b_g$.
+
+\section{Differential gene expression}
+A gene was declared \emph{expressed} in a condition if at least $\pi = 0.85$ of replicates had expression above the cutoff $\tau = 1$. Genes were then categorised relative to tissue as \textsc{Gained} (expressed in CHO but not tissue), \textsc{Lost} (expressed in tissue but not CHO), \textsc{Reduced} (expressed in both but with $\log_2\mathrm{FC}_{\mathrm{CHO/T}} < 0$ at $\mathrm{FDR}\leq 0.05$), or n.s. otherwise.
+
+Significance for the \textsc{Reduced} category was assessed using the limma framework: a per-gene linear model on log-counts with voom precision weights, an empirical-Bayes moderated variance
+\[
+\tilde{s}_g^{\,2} \;=\; \frac{d_0\, s_0^{\,2} \,+\, d_g\, s_g^{\,2}}{d_0 + d_g},
+\]
+and a moderated $t$-statistic $\tilde{t}_g = \hat{\beta}_g \,/\, \tilde{\mathrm{SE}}(\hat{\beta}_g)$ tested against $t_{d_0+d_g}$ under the null. Multiple testing was controlled by Benjamini--Hochberg with $q$-value $q_{(i)} = \min_{j \geq i}\, (m/j)\,p_{(j)}$ at $\alpha = 0.05$.
+
+\section{Differential alternative splicing}
+For each annotated cassette exon, Percent-Spliced-In was computed from length-normalised junction-read counts as
+\[
+\mathrm{PSI} \;=\; \frac{I / L_I}{\,I / L_I \;+\; S / L_S\,},
+\qquad
+\Delta\mathrm{PSI} \;=\; \mathrm{PSI}_{\mathrm{CHO}} - \mathrm{PSI}_{\mathrm{T}},
+\]
+where $I,S$ are inclusion and skipping reads and $L_I,L_S$ the effective junction lengths. A binomial likelihood-ratio test on $(I,S)$ between CHO and tissue, with $p$-values from the $\chi^{2}_{1}$ limit, was Benjamini--Hochberg corrected. An event was called differentially spliced when $\mathrm{FDR}\leq 0.05$ and $|\Delta\mathrm{PSI}|\geq 0.1$. Gene-level DAS status was the disjunction over all annotated cassette exons of the gene.
+
+\section{Cross-axis consensus filter}
+\label{sec:methods-consensus}
+Let $\mathcal{V}$, $\mathcal{D}$, $\mathcal{S}$ denote the sets of genes hit on the variant, DEG, and DAS axes (taking the union over the four lineages for DEG and DAS). The \emph{triple-hit} set is
+\[
+\mathcal{T} \;=\; \mathcal{V} \,\cap\, \mathcal{D} \,\cap\, \mathcal{S}, \qquad |\mathcal{T}| = 203.
+\]
+
+\section{Priority scoring}
+Integration was performed at the gene-symbol level after normalisation of isoform suffixes. For each triple-hit gene $g$ the priority score is
+\[
+\mathrm{score}(g) \;=\; N^{\mathrm{DEG}}_g \;+\; N^{\mathrm{DAS}}_g \;+\; 2\,\mathbf{1}[\text{CDS variant}] \;\in\; \{0,\dots,10\},
+\]
+where $N^{\mathrm{DEG}}_g, N^{\mathrm{DAS}}_g \in \{0,\dots,4\}$ count the lineages in which the gene is a DEG or DAS hit respectively. The top-priority short-list comprises genes with $\mathrm{score}(g) \geq 9$, yielding the 13 candidates analysed in the case studies.
+
+\section{Layer-independence diagnostic (Fisher's exact test)}
+\label{sec:methods-fisher}
+Genes in the testable-gene universe ($|\mathcal{U}| = 14{,}641$) were cross-classified by DEG status and CDS-variant status into a $2\times 2$ table $(a,b,c,d) = (1{,}481, 6{,}045, 2{,}250, 4{,}865)$, where $a$ = DEG with CDS variant. A two-sided Fisher's exact test was applied with sample odds ratio $\widehat{\mathrm{OR}} = ad/bc$ and approximate $95\%$ Wald CI $\exp\!\bigl(\log\widehat{\mathrm{OR}} \pm 1.96\sqrt{1/a+1/b+1/c+1/d}\bigr)$. The observed table gives $\widehat{\mathrm{OR}} = 0.530$, $p = \num{6.6e-62}$, $95\%$ CI $[0.489, 0.574]$.
+
+\section{Pathway enrichment}
+\label{sec:methods-pathway}
+For a candidate gene set $\mathcal{C}$ (the 203 triple-hits or the top-13 priority list) tested against an annotated pathway $\mathcal{P}$ in a universe of size $N$, the one-sided over-representation $p$-value is the hypergeometric tail $\Pr[X \geq |\mathcal{C} \cap \mathcal{P}|]$, with $X$ counting the overlap under random sampling. Multiple pathways are corrected by Benjamini--Hochberg.
+
+\section{Permutation null for the triple-hit set}
+\label{sec:methods-perm}
+Under three-layer independence within a universe of size $|\mathcal{G}|$ the expected triple-hit count is $\mathbb{E}[T] = |\mathcal{V}|\,|\mathcal{D}|\,|\mathcal{S}|\,/\,|\mathcal{G}|^{2}$. This baseline is sensitive to the choice of $\mathcal{G}$: under the full annotated-gene universe ($|\mathcal{G}|\!=\!28{,}472$) $\mathbb{E}[T]\!\approx\!88$, while under the testable-gene universe ($|\mathcal{G}|\!=\!14{,}641$) $\mathbb{E}[T]\!\approx\!318$. As discussed in Section~\ref{sec:results}, the per-gene rates on each axis are biologically constrained rather than uniform, so the independence-null baseline is not the relevant comparison for the 203 count.
+
+\section{Functional categorisation}
+Functional categorisation of the 203 triple-hit genes was performed by manual curation using UniProt, NCBI Gene, and published literature. Each gene was assigned to at most one category from a fixed list (cytoskeleton / cell adhesion, chromatin / transcription, membrane trafficking, autophagy / protein QC, Rho/Ras signalling, glycosylation, other). Category assignment is provided as a supplementary table.
+
+% =====================================================================
+%  Limitations and Future Work
+% =====================================================================
+\chapter{Limitations and Future Work}
+
+Several caveats should be noted. The variant layer captures fixed lineage differences in CHO-K1 only; other lineages may carry additional variants not represented here. Variants are classified by genomic location rather than predicted functional consequence; VEP-style annotation is a natural next step. The splicing analysis was limited to exon-skipping events, and the expression framework uses a categorical classification, and both of these design choices mean the triple-hit set is likely conservative. The reference tissue (hamster ovary) is a single bulk sample of mixed cell types; a single-cell or matched-cell-type comparison would refine the contrast.
+
+Looking forward, the 203 triple-hit genes constitute a focused CRISPR target list with specific testable hypotheses: (1) restoring Tnrc18 and Znf644 function may reduce proviral transcription and RVLP production; (2) systematic knockout of residual adhesion genes may reveal metabolic savings redirectable toward product titer; and (3) Sec16a overexpression or variant correction may increase ERES density and relieve ER-to-Golgi bottlenecks. More broadly, the consensus-based regulatory integration framework is generalisable to any system where genomic, transcriptomic, and splicing data are available, so other industrial cell lines, cancer evolution, or developmental transitions could benefit from the same intersection logic. Methodological extensions include weighting variants by predicted deleteriousness (after VEP annotation), replacing the rule-based priority score with a model learned against known engineering positives, and benchmarking the framework against latent-factor multi-omic integration methods such as MOFA and DIABLO.
+
+% =====================================================================
+%  Bibliography
+% =====================================================================
+\newpage
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

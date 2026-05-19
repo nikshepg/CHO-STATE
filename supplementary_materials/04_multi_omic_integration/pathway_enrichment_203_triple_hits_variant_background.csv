@@ -1,0 +1,2 @@
+source,term_id,term_name,p_adjusted_gSCS,pathway_size,query_size,overlap,background_size,precision,recall,genes_in_overlap,log10_p
+GO:CC,GO:0030055,cell-substrate junction,0.006574615013708465,112,189,15,7402,0.07936507936507936,0.13392857142857142,"Ankrd50,Atp6v0a2,Cramp1,Dst,Hdac4,LOC100770307,Mdm4,Parp11,Pum2,Rapgef2,Rbm33,Smim1,Srcap,Tnrc18,Tns1",2.1821296728484207

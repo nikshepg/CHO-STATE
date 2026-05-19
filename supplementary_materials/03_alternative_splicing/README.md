@@ -9,7 +9,7 @@ one lineage; 207 are differentially spliced in all four.
 | File | Description |
 | --- | --- |
 | `das_summary_per_subset.csv` | DAS event count, DAS gene count, DEG-DAS overlap per lineage |
-| `das_full_data_per_lineage.xlsx` | Multi-sheet workbook: per-lineage exon-skipping event tables, common-DAS sheet, DAS-vs-DEG overlap sheet |
+| `splicing_direction_per_subset.csv` | Significant skipped-exon events split by exon exclusion versus inclusion in CHO |
 
 ## Lineage mapping
 
@@ -19,21 +19,6 @@ one lineage; 207 are differentially spliced in all four.
 | CHO2vsTissue | CHO-K1/S |
 | CHO3vsTissue | CHO-K1/DXB11 |
 | CHO4vsTissue | DG44 |
-
-## Column definitions — per-lineage event sheets
-
-| Column | Meaning |
-| --- | --- |
-| `ID` | Event identifier (internal rMATS-style row index) |
-| `GeneID` | NCBI gene symbol |
-| `chr`, `strand` | Genomic location |
-| `exonStart_0base`, `exonEnd` | Coordinates of the cassette exon |
-| `upstreamES`, `upstreamEE` | Upstream flanking exon coordinates |
-| `downstreamES`, `downstreamEE` | Downstream flanking exon coordinates |
-| `IJC_*`, `SJC_*` | Inclusion / Skipping junction counts per sample |
-| `IncLevel*` | PSI (Percent Spliced In) per sample / condition |
-| `IncLevelDifference` | delta PSI between conditions |
-| `PValue`, `FDR` | Statistical significance |
 
 ## Methods
 
