@@ -1,0 +1,8 @@
+Combination,Gene_count
+Variant only,6830
+DEG only,3739
+DAS only,239
+Variant + DEG only,3426
+Variant + DAS only,285
+DEG + DAS only,158
+All three layers,203

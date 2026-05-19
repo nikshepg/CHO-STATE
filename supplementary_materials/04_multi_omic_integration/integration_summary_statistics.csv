@@ -1,0 +1,17 @@
+Metric,Count
+Total filtered variants,2102522
+Genes with at least one variant,10744
+Genes with CDS variants,3731
+DEG genes (any of 4 lineages),7526
+DEG genes core (all 4 lineages),3279
+Common gained across all 4 lineages,4
+Common lost across all 4 lineages,464
+Common reduced across all 4 lineages,3077
+DAS genes (any of 4 lineages),885
+DAS genes core (all 4 lineages),207
+DEG + DAS overlap genes,361
+CDS variant + DEG overlap genes,1481
+Variant + DAS overlap genes,488
+Triple-hit genes (Variant + DEG + DAS),203
+Genes in >= 2 omic layers,4072
+Union of any-layer hit (V or D or S),14880

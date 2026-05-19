@@ -1,0 +1,14 @@
+Gene,Biotype,Total_variants,CDS_variants,DEG_subset_IDs,DEG_category,DAS_subset_IDs,N_DEG_lineages,N_DAS_lineages,Priority_score
+Sptan1,protein_coding,68,5,"1,2,3,4",reduced,"1,2,3,4",4,4,10
+Dennd1a,protein_coding,346,1,"1,2,3,4",reduced,"1,2,3,4",4,4,10
+Mprip,protein_coding,26,2,"1,2,3,4",reduced,"1,2,3,4",4,4,10
+Tns1,protein_coding,80,2,"1,2,3,4",reduced,"1,2,3,4",4,4,10
+March8,protein_coding,152,1,"1,2,3",reduced,"1,2,3,4",3,4,9
+Sec16a,protein_coding,27,2,"1,2,3,4",reduced,"1,2,3",4,3,9
+Zdhhc1,protein_coding,50,1,"1,2,3,4",reduced,"1,3,4",4,3,9
+Stx18,protein_coding,27,1,"2,3,4",reduced,"1,2,3,4",3,4,9
+Srcap,protein_coding,143,15,"1,2,3,4",reduced,"2,3,4",4,3,9
+Ubox5,protein_coding,93,2,"1,2,3",reduced,"1,2,3,4",3,4,9
+Znf644,protein_coding,266,4,"1,2,3",reduced,"1,2,3,4",3,4,9
+Mroh1,protein_coding,121,6,"1,3,4",reduced,"1,2,3,4",3,4,9
+Tnrc18,protein_coding,41,7,"1,2,3,4",reduced,"1,2,3",4,3,9

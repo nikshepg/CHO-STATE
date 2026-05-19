@@ -1,0 +1,9 @@
+variant_class,count,percent_of_total
+Total filtered variants,2102522,100.0
+SNPs,1557232,74.07
+Insertions,245728,11.69
+Deletions,299562,14.25
+Located in gene body,784502,37.31
+Located in intergenic,1318020,62.69
+Located in CDS,11128,0.53
+Located in exons (CDS + UTR),31290,1.49

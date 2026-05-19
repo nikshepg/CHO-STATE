@@ -1,0 +1,9 @@
+Metric,Value
+Universe (testable genes),14641
+DEG genes with CDS variant,1481
+DEG genes without CDS variant,6045
+Non-DEG genes with CDS variant,2250
+Non-DEG genes without CDS variant,4865
+Odds ratio,0.53
+Fisher exact p-value,6.64e-62
+Interpretation,CDS variants are significantly DEPLETED in DEG genes

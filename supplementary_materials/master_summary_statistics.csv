@@ -1,0 +1,28 @@
+category,metric,value
+Genomic variants,Total filtered variants,2102522.0
+Genomic variants,SNPs,1557232.0
+Genomic variants,Insertions,245728.0
+Genomic variants,Deletions,299562.0
+Genomic variants,Variants in gene body,784502.0
+Genomic variants,Variants in CDS,11128.0
+Genomic variants,Variants in exons (CDS+UTR),31290.0
+Genomic variants,Genes with at least one variant,10744.0
+Genomic variants,Protein-coding genes with variants,9177.0
+Genomic variants,Genes with CDS variants,3731.0
+Differential expression,DEG genes (any of 4 cell lines),7526.0
+Differential expression,Core DEG genes (all 4 cell lines),3279.0
+Differential expression,Common gained (all 4 cell lines),4.0
+Differential expression,Common lost (all 4 cell lines),464.0
+Differential expression,Common reduced (all 4 cell lines),3077.0
+Alternative splicing,"DAS genes (any of 4 cell lines, FDR<=0.05, |dPSI|>=0.1)",885.0
+Alternative splicing,Core DAS genes (all 4 cell lines),207.0
+Two-way integration,DEG and DAS overlap (genes),361.0
+Two-way integration,CDS variant and DEG overlap (genes),1481.0
+Two-way integration,Variant and DAS overlap (genes),488.0
+Two-way integration,Fisher's exact OR (CDS variants in DEG genes),0.53
+Two-way integration,Fisher's exact p-value (CDS variants in DEG genes),6.64e-62
+Three-way integration,Triple-hit genes (Variant + DEG + DAS),203.0
+Three-way integration,High-priority candidates (score >= 9),13.0
+Three-way integration,Top-tier candidates (score == 10),4.0
+Three-way integration,Genes hit in at least 2 omic layers,4072.0
+Three-way integration,Genes hit in at least 1 omic layer,14880.0
